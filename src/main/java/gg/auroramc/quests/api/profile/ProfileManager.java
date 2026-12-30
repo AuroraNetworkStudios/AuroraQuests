@@ -12,6 +12,8 @@ public class ProfileManager {
     private final Map<UUID, Profile> profileMap = new ConcurrentHashMap<>();
 
     public void createProfile(AuroraUser user) {
+        // User data can be replaced while online (profile switch, purge), stop the quests of the previous one
+        destroyProfile(user.getUniqueId());
         profileMap.put(user.getUniqueId(), new Profile(user));
     }
 
